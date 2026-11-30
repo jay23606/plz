@@ -14,6 +14,7 @@ import sys
 
 import bpy
 from mathutils import Vector
+from stm.image_paths import safe_image_filename
 
 VIEWS = {"left": (-1, 0, 0), "front": (0, -1, 0), "top": (0, 0, 1), "back": (0, 1, 0),
          "three_quarter": (-0.8, -0.5, 0.35)}
@@ -56,7 +57,8 @@ def main(argv):
             continue
         _ = img.pixels[0]                    # packed images load lazily in background mode
         if img.has_data:                     # re-pointing the path is fine: the .blend is never saved
-            img.filepath_raw = os.path.join(out, "images", img.name + ".png")
+            filename = safe_image_filename(img.name)
+            img.filepath_raw = os.path.join(out, "images", filename)
             img.file_format = 'PNG'
             img.save()
 
